@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --bg-canvas: #faf7f2;
+  --bg-surface: #ffffff;
+  --bg-muted: #f2ece3;
+  --ink-primary: #1c1917;
+  --ink-secondary: #6b645c;
+  --ink-muted: #9a9186;
+  --border-subtle: #eae3d8;
+  --accent-terracotta: #c86d51;
+  --accent-terracotta-soft: #f8ece8;
+  --accent-sage: #586f5b;
+  --accent-sage-soft: #edf2ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", "Playfair Display", "Songti SC", "Noto Serif SC", Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle organic editorial paper grain */
+.bg-paper-grain {
+  background-image: radial-gradient(rgba(120, 100, 80, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #dcd3c6;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c2b6a6;
+}
+
+/* Editorial Leaflet map skin */
+.leaflet-container {
+  background: #efeae2 !important;
+  font-family: inherit !important;
+}
+
+.leaflet-tile-pane {
+  filter: saturate(0.58) sepia(0.16) contrast(0.95) brightness(1.03);
+}
+
+.voya-pin-wrapper {
+  background: transparent !important;
+  border: none !important;
+}
+
+.voya-pin {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: #1c1917;
+  color: #faf7f2;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 8px 20px rgba(28, 25, 23, 0.22);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.voya-pin:hover {
+  transform: scale(1.12);
+}
+
+.voya-pin.active {
+  background: #c86d51;
+  transform: scale(1.2);
+  box-shadow: 0 10px 24px rgba(200, 109, 81, 0.42);
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+  background: rgba(250, 247, 242, 0.78) !important;
+  backdrop-filter: blur(6px);
+  color: #8c8378 !important;
+  border-top-left-radius: 8px;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
